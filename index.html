@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ClearHelp: an unofficial, fictional Help Center demonstration. Practical guides and support preparation, with no sign-in required.">
+  <!-- Public portfolio release: AI loading and submissions are disabled. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ClearHelp — A clear path back to work</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="module" src="./assets/js/app.js"></script>
+</head>
+<body id="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-bar">An unofficial, fictional portfolio demonstration <span aria-hidden="true">·</span> Use example information only</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="ClearHelp home"><span class="brand-mark" aria-hidden="true"><span></span></span>ClearHelp<span class="brand-divider" aria-hidden="true"></span><span class="brand-caption">Help Center</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#articles">Browse guides</a>
+        <a href="#ai" class="nav-ai">AI assistance</a>
+        <a href="#support" class="button button-small button-outline">Prepare a request</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="short-rule" aria-hidden="true"></span> A LITTLE CLARITY GOES A LONG WAY</p>
+            <h1 id="hero-title">A clear path<br>back to work.</h1>
+            <p class="hero-description">Practical answers, thoughtful guidance, and a next step when you need one. Let’s work through it.</p>
+            <form id="search-form" role="search" class="search-form">
+              <label class="sr-only" for="search-input">Search the knowledge base</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+              <input id="search-input" type="search" name="query" maxlength="200" placeholder="Try “verification email”" autocomplete="off" aria-describedby="search-hint" disabled>
+              <button type="submit" class="button button-primary" id="search-submit" disabled>Search guides</button>
+            </form>
+            <p id="search-hint" class="search-hint">Search 15 guides locally. No AI, account or payment needed.</p>
+            <div class="popular-searches"><span>Start here:</span><a href="#article/missing-verification-email">Missing email</a><a href="#article/interrupted-authentication">Sign-in trouble</a><a href="#article/usage-limits">Usage limits</a></div>
+          </div>
+          <aside class="recovery-card" aria-labelledby="recovery-title">
+            <div class="recovery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+            <p class="eyebrow">HELP BEFORE SIGN-IN</p>
+            <h2 id="recovery-title">Can’t get into<br>your account?</h2>
+            <p>You shouldn’t need to sign in to find out how to sign in.</p>
+            <a href="#article/missing-verification-email" class="recovery-link">Find a missing verification email</a>
+            <a href="#article/interrupted-authentication" class="recovery-link">Recover an interrupted sign-in</a>
+            <a href="#support" class="recovery-link">Prepare a request for a person</a>
+            <span class="card-footnote">Always available in this local demo</span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="topics-title" id="topics">
+        <div class="section-heading"><div><p class="eyebrow">FIND YOUR STARTING POINT</p><h2 id="topics-title">What can we help with?</h2></div><span class="muted section-meta">Five topics. Clear next steps.</span></div>
+        <div class="topic-grid" id="topic-grid"><p class="loading-message" role="status">Loading the local guides…</p></div>
+      </section>
+
+      <section class="section container guides-section" aria-labelledby="articles-title" id="articles" tabindex="-1">
+        <div class="section-heading"><div><p class="eyebrow">THE KNOWLEDGE BASE</p><h2 id="articles-title">Good answers start here.</h2></div><button id="clear-search" class="text-button" type="button" hidden>Clear search & filters</button></div>
+        <div class="filters" id="topic-filters" role="group" aria-label="Filter guides by topic"></div>
+        <p class="results-status" id="results-status" role="status" aria-live="polite" aria-atomic="true">Getting the guides ready…</p>
+        <div class="article-grid" id="article-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-symbol" aria-hidden="true">?</span><h3 id="empty-title">No matching guides yet</h3><p id="empty-message">Try fewer words or choose All topics. You can also prepare a support request.</p><div class="button-row"><button type="button" class="button button-outline" id="reset-results">Browse all guides</button><a class="button button-primary" href="#support">Prepare a request</a></div></div>
+        <div class="show-more-wrap"><button id="show-all" class="button button-outline" type="button" hidden>Show all 15 guides</button></div>
+      </section>
+
+      <section class="section container" id="ai" tabindex="-1" aria-labelledby="ai-title">
+        <div class="ai-panel" id="ai-region" data-state="disabled">
+          <div class="ai-copy"><p class="eyebrow">AN ADDITIONAL WAY TO GET HELP</p><h2 id="ai-title">AI assistance.<br> With a clear fallback.</h2><p>The TensorPass integration was prepared and tested separately. AI answers are disabled in this public portfolio. Local guides and support preparation remain available.</p><a href="#article/ai-unavailable" class="underlined-link">Read the AI availability guide</a></div>
+          <div class="ai-status-card"><div class="status-top"><span class="tag tag-neutral">TensorPass AI Connect</span><span class="status-label">Local help available</span></div><svg class="ai-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6"/></svg><h3 id="ai-state-title">AI disabled in this public demo</h3><p id="ai-state-message" role="status">All 15 guides, local search and support-request preparation are available. This release does not load an AI assistant or send AI requests.</p><p class="ai-key-note" id="ai-key-note">Integration prepared with TensorPass AI Connect 0.1.29. Component rendering was confirmed in separate controlled testing.</p><div class="button-row"><a class="button button-primary" href="#articles">Search local guides</a><a class="button button-outline" href="#support">Prepare a support request</a></div></div>
+          <div class="ai-privacy">
+            <h3>Privacy in this public demo</h3>
+            <p>Search and support-summary preparation run in your browser. No AI assistant is loaded, no AI questions are sent, and no support ticket is created. The hosting service may receive ordinary request metadata.</p>
+            <p>Copy summary places the text on your device’s clipboard. Clearing the form removes the page’s draft; it does not clear your clipboard or browser-managed history and form restoration.</p>
+            <details><summary>Data flows if AI is enabled in a future release</summary><p>Separate approval and a privacy choice would be needed. Anonymous questions, chat history, instructions and requested public article content would go through TensorPass to an AI provider, which may use them for training. Loading the SDK sends a site-load beacon. Anonymous-answer checks use a hashed browser/device fingerprint, including traits from canvas, graphics, offline audio, screen, fonts, hardware, language and time zone. The gateway receives network metadata; “anonymous” means no account, not absence of identifiers. The reviewed SDK can retain chat in session storage and allowance metadata in local storage. These AI flows are disabled in this public release; the support form is not attached to AI tools.</p></details>
+            <p><strong>Use fictional examples only.</strong> Never enter passwords, verification codes, recovery phrases, API keys or personal/customer information. This is not a confidential or staffed support channel.</p>
+          </div>
+          <p class="ai-disclosure">Component rendering does not establish anonymous-answer availability, live AI answer quality or source accuracy. These remain unverified. Use the local guides or prepare a support summary. <a href="#article/privacy-in-this-demo">Read the privacy guide</a> or <a href="#support">prepare a request for human support</a>.</p>
+        </div>
+      </section>
+
+      <section class="section container support-section" id="support" tabindex="-1" aria-labelledby="support-title">
+        <div class="support-intro"><p class="eyebrow">WHEN A PERSON IS THE NEXT STEP</p><h2 id="support-title">Make your next<br> conversation easier.</h2><p>A useful support request explains what happened, what you expected, and what you’ve already tried.</p><div class="support-note"><span class="note-icon" aria-hidden="true">i</span><div><strong>A draft, not a submitted ticket.</strong><p>Your details stay on this page. Review the summary, then choose whether to copy it. This demonstration has no staffed inbox.</p></div></div><a class="underlined-link" href="#article/report-technical-problem">What makes a useful technical report?</a></div>
+        <div class="support-card"><h3>Prepare a support request</h3><p class="form-intro">Use fictional details only. Never enter passwords, verification codes, API keys or recovery phrases.</p>
+          <form id="support-form" autocomplete="off">
+            <fieldset id="support-fields" disabled><legend class="sr-only">Support request details</legend>
+              <div class="field"><label for="problem-category">Problem category <span>(required)</span></label><select id="problem-category" name="category" required><option value="">Choose a category</option><option value="account">Account & sign-in</option><option value="verification">Verification email or code</option><option value="ai">AI availability</option><option value="billing">Billing & usage</option><option value="security">Privacy & permissions</option><option value="other">Other technical problem</option></select></div>
+              <div class="field"><label for="problem-description">Problem description <span>(required)</span></label><textarea id="problem-description" name="description" required maxlength="1000" rows="3" placeholder="Example: I requested a verification email, but no message arrived."></textarea></div>
+              <div class="form-columns"><div class="field"><label for="expected">Expected behaviour <span>(required)</span></label><textarea id="expected" name="expected" required maxlength="600" rows="3" placeholder="What should have happened?"></textarea></div><div class="field"><label for="actual">Actual behaviour <span>(required)</span></label><textarea id="actual" name="actual" required maxlength="600" rows="3" placeholder="What did you actually see?"></textarea></div></div>
+              <div class="form-columns"><div class="field"><label for="device">Device and browser <span>(required)</span></label><input id="device" name="device" required maxlength="160" placeholder="Example: Android, Chrome 143"></div><div class="field"><label for="problem-time">Date and approximate time <span>(required)</span></label><input id="problem-time" name="time" required maxlength="160" placeholder="Example: 28 Dec, 14:00 EAT" aria-describedby="time-hint"><span id="time-hint" class="field-hint">Include your time zone.</span></div></div>
+              <div class="field"><label for="attempted">Troubleshooting already attempted <span>(optional)</span></label><textarea id="attempted" name="attempted" maxlength="1000" rows="3" placeholder="Example: Checked spam and confirmed the address. No resend control was visible."></textarea></div>
+              <div class="button-row"><button type="submit" class="button button-primary">Prepare summary</button><button type="reset" class="text-button">Clear form</button></div>
+            </fieldset>
+          </form>
+          <p id="support-status" class="form-status" role="status" aria-live="polite" aria-atomic="true">No details are sent or intentionally saved by this application.</p>
+          <div id="support-output" class="support-output" hidden><label for="support-summary">Your prepared summary — not submitted</label><textarea id="support-summary" rows="13" readonly spellcheck="false"></textarea><button type="button" class="button button-primary" id="copy-summary">Copy summary</button><p class="field-hint">Copy places text on your device’s clipboard. Review it before sharing elsewhere.</p></div>
+        </div>
+      </section>
+    </div>
+    <section class="container article-view" id="article-view" hidden aria-label="Support article"></section>
+    <noscript><section class="container noscript"><h2>Essential help without JavaScript</h2><p>This page’s interactive search and article viewer need JavaScript. No sign-in or AI is required.</p><h3>Missing verification email</h3><p>Confirm the address, check spam and all-mail folders, and follow any visible resend instructions. If no resend control exists, record that observation and ask the actual service’s support team. Never share the code.</p><h3>Interrupted sign-in</h3><p>Return to the original page and check its actual state. Record which tab closed and the last visible action; the cause may be unknown.</p><h3>Prepare a request</h3><p>Write down the problem, expected and actual behaviour, device and browser, approximate time with time zone, and checks tried. Use fictional details in this portfolio. Nothing on this page submits a ticket.</p></section></noscript>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span></span>ClearHelp</a><p>Clarity is part of good support.</p></div><div class="footer-details"><p>Unofficial · Fictional · Built for a support portfolio</p><a href="#article/privacy-in-this-demo">Privacy in this demo</a><span aria-hidden="true">·</span><a href="#article/keep-your-account-safe">Stay safe</a></div></div></footer>
+</body>
+</html>
